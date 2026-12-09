@@ -71,6 +71,25 @@
 
 - [ ] **Step 4: Commit.** `git add skills/using-superpowers/SKILL.md && git commit -m "using-superpowers: OpenCode-only Platform Adaptation"`.
 
+### Task 2.5: writing-skills — починить dangling-ссылки на удалённые references
+
+*Добавлена после ревью Task 2: вскрыт дефект разведки — в skills/ остались ссылки на удалённые в Task 1 файлы. Scope ruling: чиним только dangling-ссылки; невинные текстовые упоминания харнессов в контенте скиллов — фаза затачивания, не трогать.*
+
+**Files:**
+- Modify: `skills/writing-skills/SKILL.md:12`
+
+**Interfaces:**
+- Consumes: Task 1 (`references/*-tools.md` удалены).
+- Produces: `writing-skills/SKILL.md` без битых ссылок и упоминаний чужих рантаймов.
+
+- [ ] **Step 1: Правка.** Заменить строку 12 целиком на: `**Personal skills live in your runtime's skills directory** — for this fork, that's the `skills/` directory of the PiPowers repo.` Ничего другое в файле не менять.
+
+- [ ] **Step 2: Проверка.** `git grep -nE 'references/(claude-code|codex|pi|antigravity|hermes|muse|gemini)-tools\.md|~/\.claude|~/\.agents' -- skills/` → попадания только в `skills/writing-skills/references/CLAUDE_MD_TESTING.md` (учебные анти-примеры, не трогать).
+
+- [ ] **Step 3: Тесты.** `bash tests/skill-layout/test-no-dev-files-in-skills.sh` → зелёный.
+
+- [ ] **Step 4: Commit.** `git add skills/writing-skills/SKILL.md && git commit -m "writing-skills: fix dangling harness references"`.
+
 ### Task 3: README.md — короткий README личного форка
 
 **Files:**
